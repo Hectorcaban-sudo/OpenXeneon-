@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+.pio/
+.vscode/
+*.o
+*.elf
+*.bin
+*.map
+
+# IDE
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

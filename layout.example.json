@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+
+  "device": {
+    "name": "OpenXeneon Desk",
+    "orientation": "landscape",
+    "resolution": { "w": 800, "h": 480 }
+  },
+
+  "theme": {
+    "background": "#1a1a1a",
+    "primary": "#3b82f6",
+    "text": "#ffffff",
+    "button_bg": "#2a2a2a",
+    "button_active": "#1e40af",
+    "radius": 12,
+    "gap": 10
+  },
+
+  "status_bar": {
+    "enabled": true,
+    "height": 36,
+    "items": [
+      { "type": "sensor", "id": "cpu_temp", "label": "CPU", "unit": "°C" },
+      { "type": "sensor", "id": "gpu_temp", "label": "GPU", "unit": "°C" },
+      { "type": "spacer" },
+      { "type": "clock", "format": "HH:mm" },
+      { "type": "icon", "id": "wifi" }
+    ]
+  },
+
+  "pages": [
+    {
+      "id": "main",
+      "name": "Control",
+      "layout": "grid",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "gap": 12
+      },
+      "widgets": [
+        {
+          "id": "btn_media",
+          "type": "button",
+          "label": "Media",
+          "icon": "play",
+          "action": {
+            "type": "key",
+            "keys": ["media_play_pause"]
+          }
+        },
+        {
+          "id": "btn_vol_up",
+          "type": "button",
+          "label": "Vol +",
+          "icon": "volume_up",
+          "action": {
+            "type": "key",
+            "keys": ["volume_up"]
+          }
+        },
+        {
+          "id": "btn_vol_down",
+          "type": "button",
+          "label": "Vol -",
+          "icon": "volume_down",
+          "action": {
+            "type": "key",
+            "keys": ["volume_down"]
+          }
+        },
+        {
+          "id": "btn_mute",
+          "type": "button",
+          "label": "Mute",
+          "icon": "volume_mute",
+          "action": {
+            "type": "key",
+            "keys": ["volume_mute"]
+          }
+        },
+        {
+          "id": "btn_next",
+          "type": "button",
+          "label": "Next",
+          "icon": "skip_next",
+          "action": {
+            "type": "key",
+            "keys": ["media_next"]
+          }
+        },
+        {
+          "id": "btn_apps",
+          "type": "button",
+          "label": "Apps",
+          "icon": "apps",
+          "action": {
+            "type": "command",
+            "command": "open_start_menu"
+          }
+        },
+        {
+          "id": "btn_scene1",
+          "type": "button",
+          "label": "Scene 1",
+          "icon": "movie",
+          "action": {
+            "type": "obs",
+            "scene": "Scene 1"
+          }
+        },
+        {
+          "id": "btn_scene2",
+          "type": "button",
+          "label": "Scene 2",
+          "icon": "movie",
+          "action": {
+            "type": "obs",
+            "scene": "Scene 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "name": "System",
+      "layout": "grid",
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gap": 12
+      },
+      "widgets": [
+        {
+          "id": "cpu_usage",
+          "type": "gauge",
+          "label": "CPU",
+          "sensor": "cpu_usage",
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "id": "gpu_usage",
+          "type": "gauge",
+          "label": "GPU",
+          "sensor": "gpu_usage",
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "id": "cpu_temp_gauge",
+          "type": "gauge",
+          "label": "CPU Temp",
+          "sensor": "cpu_temp",
+          "min": 30,
+          "max": 95,
+          "unit": "°C"
+        },
+        {
+          "id": "gpu_temp_gauge",
+          "type": "gauge",
+          "label": "GPU Temp",
+          "sensor": "gpu_temp",
+          "min": 30,
+          "max": 95,
+          "unit": "°C"
+        }
+      ]
+    }
+  ]
+}

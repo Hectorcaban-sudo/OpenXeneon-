@@ -16,7 +16,7 @@ internal static class Program
 
         var actionExecutor = new ActionExecutor();
         var serialHost = new SerialHost(actionExecutor);
-        var sensorCollector = new SensorCollector(serialHost);
+        using var sensorCollector = new SensorCollector(serialHost);
         var tray = new TrayIcon(serialHost);
 
         // Start serial + sensors

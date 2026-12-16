@@ -17,28 +17,37 @@ The Windows agent periodically collects system metrics and sends them to the ESP
 
 All numeric values are optional. The device should tolerate missing fields.
 
-## Current implementation
+## Implementation
 
-| Metric       | Source                         | Status        |
-|--------------|--------------------------------|---------------|
-| `cpu_usage`  | `PerformanceCounter`           | Working       |
-| `cpu_temp`   | Placeholder (0)                | Needs LHM     |
-| `gpu_usage`  | Placeholder (0)                | Needs LHM     |
-| `gpu_temp`   | Placeholder (0)                | Needs LHM     |
+Uses **LibreHardwareMonitorLib** (NuGet).
 
-## Next improvement
+| Metric       | Source                          | Status   |
+|--------------|---------------------------------|----------|
+| `cpu_usage`  | LibreHardwareMonitor (Load)     | Working  |
+| `cpu_temp`   | LibreHardwareMonitor (Temp)     | Working  |
+| `gpu_usage`  | LibreHardwareMonitor (Load)     | Working  |
+| `gpu_temp`   | LibreHardwareMonitor (Temp)     | Working  |
 
-Integrate **LibreHardwareMonitor** (or LibreHardwareMonitorLib) to obtain real:
+## Privileges
 
-- CPU package temperature
-- GPU core temperature
-- GPU utilization
-- Optional: RAM usage, fan speeds, etc.
-
-The `SensorCollector` class is designed so the collection logic can be swapped without changing the serial protocol.
+Many sensors (especially temperatures) require the process to run **as Administrator**.
 
 ## Update rate
 
 Default interval: **2 seconds** (`SensorCollector.IntervalMs`).
 
-This is a reasonable balance between responsiveness and serial traffic.
+## Sensor name matching
+
+Hardware vendors expose different sensor names. The collector uses flexible matching:
+
+**CPU Temperature**
+- Contains "Package", "Average", or "Tctl"
+
+**CPU Usage**
+- Contains "Total"
+
+**GPU Temperature**
+- Contains "Core" or "GPU"
+
+**GPU Usage**
+- Contains "Core", "D3D", "3D", or exact "Load"
